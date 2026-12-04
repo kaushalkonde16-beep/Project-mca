@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal portfolio of Kaushal Konde — student developer and aspiring software professional.">
+  <title>Kaushal Konde | Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1020; --panel: #121a2e; --text: #edf2ff; --muted: #a8b2ca;
+      --accent: #7c9cff; --accent2: #54dfc0; --line: rgba(255,255,255,.11);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1080px, 90%); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(11,16,32,.88); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: .3px; font-size: 1.15rem; }
+    .brand span { color: var(--accent2); }
+    .navlinks { display: flex; gap: 24px; color: var(--muted); font-size: .94rem; }
+    .navlinks a:hover { color: var(--text); }
+    .hero { min-height: 78vh; display: grid; grid-template-columns: 1.35fr .65fr; align-items: center; gap: 42px; padding: 80px 0; }
+    .eyebrow { color: var(--accent2); text-transform: uppercase; letter-spacing: 2px; font-size: .78rem; font-weight: 700; }
+    h1 { font-size: clamp(2.8rem, 7vw, 5.2rem); line-height: 1.04; letter-spacing: -2.5px; margin: 18px 0; }
+    h1 span { color: var(--accent); }
+    .intro { color: var(--muted); max-width: 620px; font-size: 1.1rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .btn { padding: 12px 19px; border-radius: 10px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--line); transition: .2s; }
+    .btn.primary { background: var(--accent); color: #081126; border-color: var(--accent); }
+    .btn:hover { transform: translateY(-2px); }
+    .profile-card { background: linear-gradient(145deg, #1a2948, #11182b); border: 1px solid var(--line); border-radius: 24px; padding: 30px; box-shadow: 0 25px 70px rgba(0,0,0,.25); }
+    .avatar { width: 100px; height: 100px; border-radius: 25px; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #091225; font-size: 2rem; font-weight: 900; margin-bottom: 22px; }
+    .profile-card p { color: var(--muted); }
+    .mini-stat { display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 15px; margin-top: 18px; color: var(--muted); font-size: .9rem; }
+    section { padding: 78px 0; border-top: 1px solid var(--line); }
+    .section-head { margin-bottom: 30px; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -1px; }
+    .section-sub { color: var(--muted); margin-top: 7px; }
+    .about-grid, .project-grid, .skill-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 17px; padding: 24px; }
+    .card h3 { margin-bottom: 9px; font-size: 1.12rem; }
+    .card p { color: var(--muted); }
+    .project-grid { grid-template-columns: repeat(3, 1fr); }
+    .project-tag { display: inline-block; color: var(--accent2); font-size: .78rem; font-weight: 700; margin-bottom: 12px; }
+    .project-card { display: flex; flex-direction: column; min-height: 235px; }
+    .project-card p { flex: 1; }
+    .project-card a { color: var(--accent); font-weight: 700; margin-top: 18px; }
+    .skill-grid { grid-template-columns: repeat(4, 1fr); }
+    .skill { text-align: center; font-weight: 700; }
+    .contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 25px; background: linear-gradient(120deg, #172747, #121a2e); border: 1px solid var(--line); border-radius: 20px; padding: 32px; }
+    .contact p { color: var(--muted); margin-top: 6px; }
+    footer { padding: 28px 0; color: var(--muted); font-size: .88rem; text-align: center; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; padding: 65px 0; }
+      .profile-card { max-width: 440px; }
+      .project-grid { grid-template-columns: 1fr; }
+      .skill-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { grid-template-columns: 1fr; }
+      .navlinks { gap: 12px; font-size: .82rem; }
+    }
+    @media (max-width: 440px) { nav { align-items: flex-start; flex-direction: column; padding: 15px 0; } .navlinks { flex-wrap: wrap; } }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap">
+      <a class="brand" href="#home">KK<span>.</span></a>
+      <div class="navlinks">
+        <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow">Student Developer · India</div>
+        <h1>Hi, I'm<br><span>Kaushal Konde.</span></h1>
+        <p class="intro">I’m a student developer interested in building useful, user-friendly digital experiences. I enjoy learning programming, solving problems, and turning ideas into practical projects.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore my work</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <aside class="profile-card">
+        <div class="avatar">KK</div>
+        <h3>Welcome to my portfolio</h3>
+        <p>A space for my projects, technical learning, and the ideas I’m working to bring to life.</p>
+        <div class="mini-stat"><span>Focus</span><strong>Software & Web</strong></div>
+        <div class="mini-stat"><span>Based in</span><strong>India</strong></div>
+      </aside>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">A little about me</div><h2>Curious mind. Practical approach.</h2><p class="section-sub">I’m developing my skills through coursework, hands-on coding, and project-based learning.</p></div>
+        <div class="about-grid">
+          <article class="card"><h3>What I enjoy</h3><p>Creating applications, exploring web technologies, learning how software works, and finding simple solutions to real-world problems.</p></article>
+          <article class="card"><h3>What I'm working towards</h3><p>Growing as a developer, strengthening my fundamentals, and building a portfolio of projects that demonstrate my skills and creativity.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">My toolkit</div><h2>Technologies I'm learning</h2><p class="section-sub">Update this list to reflect your current confidence and experience.</p></div>
+        <div class="skill-grid">
+          <div class="card skill">Java</div><div class="card skill">Python</div><div class="card skill">HTML & CSS</div><div class="card skill">JavaScript</div><div class="card skill">SQL</div><div class="card skill">OOP Concepts</div><div class="card skill">Problem Solving</div><div class="card skill">Responsive Design</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">Selected work</div><h2>Projects & ideas</h2><p class="section-sub">A few projects based on the work and concepts I've been exploring.</p></div>
+        <div class="project-grid">
+          <article class="card project-card">
+            <span class="project-tag">JAVA · OOP</span><h3>Hospital Appointment System</h3>
+            <p>A Java application concept for managing patients, doctors, and appointment workflows using object-oriented programming.</p>
+            <a href="#contact">Ask me about this project →</a>
+          </article>
+          <article class="card project-card">
+            <span class="project-tag">HTML · JAVASCRIPT</span><h3>Student Marks Management</h3>
+            <p>A browser-based tool concept to calculate totals, percentages, grades, pass/fail status, class average, and student rankings.</p>
+            <a href="#contact">Ask me about this project →</a>
+          </article>
+          <article class="card project-card">
+            <span class="project-tag">BUSINESS · AI CONCEPT</span><h3>Fit Check Screen</h3>
+            <p>A retail technology idea for an in-store display that helps customers preview clothing with an AI-powered virtual try-on experience.</p>
+            <a href="#contact">Ask me about this idea →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact">
+          <div><div class="eyebrow">Let's connect</div><h2>Have a project or opportunity?</h2><p>I'd be happy to connect and discuss ideas, collaborations, or opportunities to learn.</p></div>
+          <div class="actions">
+            <!-- Replace the placeholder email and profile links with your real details. -->
+            <a class="btn primary" href="mailto:your.email@example.com">Email me</a>
+            <a class="btn" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">© <span id="year"></span> Kaushal Konde · Designed with curiosity.</div></footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
